@@ -17,8 +17,9 @@
     --accent: #2563eb;
     --accent-bg: #eff6ff;
     --accent-border: #bfdbfe;
-    --success: #16a34a;
-    --success-bg: #f0fdf4;
+    --success: #FDB833;
+    --success-bg: #FFF1CF;
+    --success-text: #714600;
     --warning: #d97706;
     --warning-bg: #fffbeb;
     --danger: #dc2626;
@@ -40,7 +41,8 @@
       --text-3: #68635c;
       --accent-bg: #1e2d4a;
       --accent-border: #1d4ed8;
-      --success-bg: #0f2a1a;
+      --success-bg: #3D2F16;
+      --success-text: var(--success);
       --warning-bg: #2a1f0a;
       --danger-bg: #2a0f0f;
       --purple-bg: #1e1530;
@@ -106,7 +108,8 @@
     font-size: 16px; flex-shrink: 0;
   }
   .icon-blue { background: var(--accent-bg); }
-  .icon-green { background: var(--success-bg); }
+  .icon-success { background: var(--success-bg); color: var(--success-text); }
+  .success-check { font-weight: 700; }
   .icon-amber { background: var(--warning-bg); }
   .icon-purple { background: var(--purple-bg); }
   .icon-red { background: var(--danger-bg); }
@@ -190,7 +193,7 @@
   }
   .pill-am { background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border); }
   .pill-pm { background: var(--purple-bg); color: var(--purple); border: 1px solid #c4b5fd; }
-  .pill-pct { background: var(--success-bg); color: var(--success); border: 1px solid #bbf7d0; }
+  .pill-pct { background: var(--success-bg); color: var(--success-text); border: 1px solid var(--success); }
   .history-chevron { font-size: 11px; color: var(--text-3); transition: transform .2s; }
   .history-item.open .history-chevron { transform: rotate(180deg); }
   .history-body { display: none; padding: 0 18px 16px; border-top: 1px solid var(--border); }
@@ -225,7 +228,7 @@
   .stat-num { font-size: 28px; font-weight: 700; letter-spacing: -.5px; line-height: 1; }
   .stat-label { font-size: 12px; color: var(--text-3); margin-top: 5px; }
   .stat-blue { color: var(--accent); }
-  .stat-green { color: var(--success); }
+  .stat-success { color: var(--success-text); }
   .stat-amber { color: var(--warning); }
   .stat-purple { color: var(--purple); }
 
@@ -274,7 +277,7 @@
   }
 
   .save-indicator {
-    font-size: 12px; color: var(--success); display: none; align-items: center; gap: 4px;
+    font-size: 12px; color: var(--success-text); display: none; align-items: center; gap: 4px;
   }
   .save-indicator.show { display: flex; }
 </style>
@@ -296,7 +299,7 @@
     <button class="tab-btn active" onclick="switchTab('morning', this)">☀️ 早上布局</button>
     <button class="tab-btn" onclick="switchTab('evening', this)">🌙 晚上复盘</button>
     <button class="tab-btn" onclick="switchTab('history', this)">📋 历史记录</button>
-    <button class="tab-btn" onclick="switchTab('stats', this)">📊 月度统计</button>
+    <button class="tab-btn" onclick="switchTab('stats', this)">▥ 月度统计</button>
   </div>
 
   <!-- ═══ MORNING PANEL ═══ -->
@@ -326,7 +329,7 @@
 
     <div class="card">
       <div class="card-head">
-        <div class="card-icon icon-green">✅</div>
+        <div class="card-icon icon-success success-check" aria-hidden="true">✓</div>
         <div>
           <div class="card-title">模块二：执行配置</div>
           <div class="card-sub">关键动作 · 决策 · 资源</div>
@@ -399,7 +402,7 @@
 
     <div class="card">
       <div class="card-head">
-        <div class="card-icon icon-blue">📊</div>
+        <div class="card-icon icon-blue">▥</div>
         <div>
           <div class="card-title">模块一：结果复盘</div>
           <div class="card-sub">预期 vs 实际 · 对结果负责</div>
@@ -464,7 +467,7 @@
 
     <div class="card">
       <div class="card-head">
-        <div class="card-icon icon-green">🚀</div>
+        <div class="card-icon icon-success">🚀</div>
         <div>
           <div class="card-title">模块四：成长与预铺</div>
           <div class="card-sub">今天的短板 + 明天的战果</div>
@@ -570,7 +573,7 @@ function saveMorning() {
   const ind = document.getElementById('mSaveIndicator');
   ind.classList.add('show');
   setTimeout(() => ind.classList.remove('show'), 2500);
-  showToast('✅ 早上布局已保存');
+  showToast('✓ 早上布局已保存');
 }
 
 function loadMorning() {
@@ -604,7 +607,7 @@ function saveEvening() {
   const ind = document.getElementById('eSaveIndicator');
   ind.classList.add('show');
   setTimeout(() => ind.classList.remove('show'), 2500);
-  showToast('✅ 晚上复盘已保存');
+  showToast('✓ 晚上复盘已保存');
 }
 
 function loadEvening() {
@@ -736,10 +739,10 @@ function renderStats() {
   const month = document.getElementById('monthSelect').value;
   const data = getData();
   const el = document.getElementById('statsContent');
-  if (!month) { el.innerHTML = '<div class="empty-state"><div class="icon">📊</div><p>暂无数据</p></div>'; return; }
+  if (!month) { el.innerHTML = '<div class="empty-state"><div class="icon">▥</div><p>暂无数据</p></div>'; return; }
 
   const days = Object.keys(data).filter(k => k.startsWith(month) && /^\d{4}-\d{2}-\d{2}$/.test(k));
-  if (!days.length) { el.innerHTML = '<div class="empty-state"><div class="icon">📊</div><p>本月暂无记录</p></div>'; return; }
+  if (!days.length) { el.innerHTML = '<div class="empty-state"><div class="icon">▥</div><p>本月暂无记录</p></div>'; return; }
 
   const totalDays = days.length;
   const morningDays = days.filter(k => !!data[k].morning).length;
@@ -781,7 +784,7 @@ function renderStats() {
       <div class="stat-card"><div class="stat-num stat-blue">${totalDays}</div><div class="stat-label">记录天数</div></div>
       <div class="stat-card"><div class="stat-num stat-amber">${morningDays}</div><div class="stat-label">早上布局</div></div>
       <div class="stat-card"><div class="stat-num stat-purple">${eveningDays}</div><div class="stat-label">晚上复盘</div></div>
-      <div class="stat-card"><div class="stat-num stat-green">${avgPct !== null ? avgPct+'%' : '—'}</div><div class="stat-label">平均完成度</div></div>
+      <div class="stat-card"><div class="stat-num stat-success">${avgPct !== null ? avgPct+'%' : '—'}</div><div class="stat-label">平均完成度</div></div>
     </div>
 
     ${goals.length ? `

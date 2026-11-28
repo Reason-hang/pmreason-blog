@@ -4,8 +4,7 @@
    全局背景：#FFE5CC（浅暖橙）
    文字颜色：#3D3B36（深岩灰）
    
-   ★ 当前激活：方案一「深青绿」
-   切换方式：替换下方 --accent 系列变量的色值即可
+   强调色：#FDB833（向日葵金）
    ================================================================ */
 
 :root {
@@ -29,50 +28,13 @@
     --radius: 8px;
     --header-height: 60px;
 
-    /* ═══════════════════════════════════════════
-       ★★★ 修改 --accent 系列切换配色 ★★★
-       ═══════════════════════════════════════════ */
-
-    /* ★ 方案三：森林绿 #3A8C3F（当前激活） ★ */
-    --accent: #3A8C3F;
-    --accent-hover: #2E7432;
-    --accent-light: rgba(58, 140, 63, 0.12);
-    --link-color: #3A8C3F;
-    --link-underline: rgba(58, 140, 63, 0.3);
-    --tag-bg: rgba(58, 140, 63, 0.15);
-    --tag-color: #2A6630;
-    --button-bg: #3A8C3F;
-    --button-text: #FFFFFF;
-    --selection-bg: rgba(58, 140, 63, 0.25);
+    --accent: #FDB833;
+    --accent-ink: #714600;
+    --on-accent: #30220B;
+    --accent-light: rgb(253 184 51 / 16%);
+    --tag-bg: rgb(253 184 51 / 26%);
+    --selection-bg: rgb(253 184 51 / 38%);
 }
-
-/*
-   ── 其他配色方案（取消注释下面的 --accent 段并注释上面的即可切换） ──
-
-   ★ 方案二：靛蓝紫 #5B4FCF
-   --accent: #5B4FCF;
-   --accent-hover: #4A3FB8;
-   --accent-light: rgba(91, 79, 207, 0.12);
-   --link-color: #5B4FCF;
-   --link-underline: rgba(91, 79, 207, 0.3);
-   --tag-bg: rgba(91, 79, 207, 0.15);
-   --tag-color: #3D3498;
-   --button-bg: #5B4FCF;
-   --button-text: #FFFFFF;
-   --selection-bg: rgba(91, 79, 207, 0.25);
-
-   ★ 方案三：森林绿 #3A8C3F
-   --accent: #3A8C3F;
-   --accent-hover: #2E7432;
-   --accent-light: rgba(58, 140, 63, 0.12);
-   --link-color: #3A8C3F;
-   --link-underline: rgba(58, 140, 63, 0.3);
-   --tag-bg: rgba(58, 140, 63, 0.15);
-   --tag-color: #2A6630;
-   --button-bg: #3A8C3F;
-   --button-text: #FFFFFF;
-   --selection-bg: rgba(58, 140, 63, 0.25);
-*/
 
 /* ── 基础样式 ── */
 body {
@@ -82,11 +44,24 @@ body {
 
 /* 链接 */
 a, .entry-link .entry-title {
-    color: var(--link-color);
+    color: var(--accent-ink);
     transition: color 0.2s;
 }
 a:hover {
-    color: var(--accent-hover);
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.2em;
+}
+
+.logo .brand-accent {
+    background-color: var(--accent);
+    color: var(--on-accent);
+    line-height: 1;
+    padding: 0.08em 0.16em;
+    margin-inline-end: 0.12em;
+    border-radius: 0.2em;
+    letter-spacing: 0;
 }
 
 /* 文章卡片 */
@@ -104,7 +79,7 @@ a:hover {
 /* 标签 */
 .tag a, .post-tags a {
     background: var(--tag-bg);
-    color: var(--tag-color);
+    color: var(--accent-ink);
     border-radius: 4px;
     padding: 2px 10px;
     font-size: 0.85em;
@@ -112,7 +87,7 @@ a:hover {
 }
 .tag a:hover, .post-tags a:hover {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
 }
 
 /* 选中文字 */
@@ -134,7 +109,7 @@ a:hover {
 /* 代码 */
 code:not([class*="language-"]) {
     background: var(--code-bg);
-    color: var(--accent);
+    color: var(--accent-ink);
     padding: 2px 6px;
     border-radius: 3px;
 }
@@ -155,21 +130,27 @@ pre {
     padding: 12px 16px;
 }
 .toc a { color: var(--secondary); }
-.toc a:hover { color: var(--accent); }
+.toc a:hover { color: var(--accent-ink); }
 
 /* 分页 */
 .pagination a {
-    color: var(--link-color);
+    color: var(--accent-ink);
     border: 1px solid var(--border);
 }
 .pagination a:hover {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     border-color: var(--accent);
 }
 
+/* PaperMod 的代码高亮中，字符串和青绿色符号沿用本站的金色强调色。 */
+.chroma :is(.kn, .ni, .sr, .s, .sb, .sc, .s1, .s2, .si, .sx, .ss, .gi, .nb, .bp, .nl, .o, .ow) {
+    color: var(--accent);
+}
+.chroma .hl { background-color: #4A371B; }
+
 /* 暗色模式 */
-[data-theme="dark"] {
+:root[data-theme="dark"] {
     --theme: #1A1A2E;
     --entry: #16213E;
     --border: #2A2A4A;
@@ -181,7 +162,7 @@ pre {
     --code-block-bg: #0F0F23;
     --code-block-text: #CCCCDD;
     --tag-bg: var(--accent-light);
-    --tag-color: var(--accent);
+    --accent-ink: var(--accent);
 }
 [data-theme="dark"] body { background: var(--theme); color: var(--content); }
 [data-theme="dark"] .post-entry { background: var(--entry); border-color: var(--border); }

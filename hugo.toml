@@ -42,12 +42,12 @@ theme = "PaperMod"
   defaultTheme = "auto"
 
   [params.assets]
-    favicon = "favicon.ico"
-    favicon16x16 = "favicon-16x16.png"
-    favicon32x32 = "favicon-32x32.png"
-    favicon96x96 = "favicon-96.png"
-    favicon512x512 = "favicon-square.png"
-    apple_touch_icon = "apple-touch-icon.png"
+    favicon = "favicon.ico?v=gold"
+    favicon16x16 = "favicon-16x16.png?v=gold"
+    favicon32x32 = "favicon-32x32.png?v=gold"
+    favicon96x96 = "favicon-96.png?v=gold"
+    favicon512x512 = "favicon-square.png?v=gold"
+    apple_touch_icon = "apple-touch-icon.png?v=gold"
   ShowReadingTime = true
   ShowShareButtons = true
   ShowPostNavLinks = true

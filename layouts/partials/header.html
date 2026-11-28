@@ -3,7 +3,7 @@
         <div class="logo">
             {{- $label_text := "PMReason" }}
             <a href="{{ "" | absLangURL }}" accesskey="h" title="PMReason (Alt + H)" style="column-gap:0;">
-                <span style="color:#3A8C3F;letter-spacing:0;">PM</span><span style="color:#5B4FCF;letter-spacing:0;">Reason</span>
+                <span class="brand-accent">PM</span><span style="color:#5B4FCF;letter-spacing:0;">Reason</span>
             </a>
 
             {{- $lsenabled := (or (not site.Params.disableThemeToggle) (and (not site.Params.disableLangToggle) (hugo.IsMultilingual))) }}
@@ -86,8 +86,8 @@
             <!-- 个人中心：圆形头像 -->
             <li class="nav-avatar-container">
                 <a href="/about/" title="个人中心">
-                    <img src="{{ "nav-avatar.png" | absURL }}" 
-                         srcset="{{ "nav-avatar.png" | absURL }} 1x, {{ "nav-avatar@2x.png" | absURL }} 2x"
+                    <img src="{{ "nav-avatar.png?v=gold" | absURL }}"
+                         srcset="{{ "nav-avatar.png?v=gold" | absURL }} 1x, {{ "nav-avatar@2x.png?v=gold" | absURL }} 2x"
                          alt="个人中心" 
                          class="nav-avatar-img"
                          width="30" height="30">
