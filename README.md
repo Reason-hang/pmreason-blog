@@ -18,6 +18,12 @@
 | 定制化工具 | https://pmreason.top/customizedtextprocessingtools/ | 支持 MD 转纯文本、去除 Unicode Emoji、词库表情和不可见字符、转 Markdown 语法表格、去除空行、清理行边界标点、保留中文逗号/分号并规范连接、标题降级、标题升级、去掉每行开头 Tab。 |
 | 每日复盘工具 | https://pmreason.top/tools/daily-os/ | 本地存储的每日早晚复盘工具，支持历史记录和月度统计。 |
 
+### 下载视频命令
+
+在定制化文本处理工具的左侧粘贴一条 B 站或 YouTube 视频链接，点击工具栏末尾的【下载视频命令】，再点击【复制结果】。将右侧生成的完整多行命令粘贴到 Mac 终端执行。
+
+命令使用 `/opt/homebrew/bin/uvx`、`/opt/homebrew/bin/ffmpeg` 和 `yt-dlp 2026.10.26`。视频只选 720p，优先 HEVC，回退到 H.264，音频使用 AAC。分离的音视频流直接合并为 MP4，按视频标题保存到 `/Users/lizhihang/Downloads`。视频没有匹配的格式时，`yt-dlp` 会提示 `Requested format is not available`。
+
 ---
 
 ## 备份日志
