@@ -1040,15 +1040,25 @@ L0 与 L1 不使用四个标题。
     }
 
     const quotedLink = "'" + link.replace(/'/g, "'\\''") + "'";
+    const format = [
+      "bv[height=720][ext=mp4][vcodec~='(?i)^(hevc|h265|hev1|hvc1)']+ba[ext=m4a][acodec~='(?i)^(mp4a|aac)']",
+      "b[height=720][ext=mp4][vcodec~='(?i)^(hevc|h265|hev1|hvc1)'][acodec~='(?i)^(mp4a|aac)']",
+      "bv[height=720][ext=mp4][vcodec~='(?i)^(avc|h264)']+ba[ext=m4a][acodec~='(?i)^(mp4a|aac)']",
+      "b[height=720][ext=mp4][vcodec~='(?i)^(avc|h264)'][acodec~='(?i)^(mp4a|aac)']",
+    ].join('/');
     const command = [
-      String.raw`/opt/homebrew/bin/uvx --isolated --no-config --no-python-downloads --default-index https\://pypi.org/simple`,
-      "--from 'yt-dlp[default]==2026.10.26' yt-dlp --ignore-config --no-playlist --no-overwrites",
-      "--ffmpeg-location /opt/homebrew/bin/ffmpeg --check-formats -f 'bv[height=720]+ba/b[height=720]'",
-      "--merge-output-format mkv --use-postprocessor 'FFmpegVideoRemuxer:preferedformat=mkv' --recode-video mp4",
-      "--postprocessor-args 'VideoConvertor+ffmpeg_o:-c:v libx265 -preset veryfast -crf 24 -pix_fmt yuv420p -tag:v hvc1 -c:a aac -b:a 160k -movflags +faststart'",
-      "-P '/Users/lizhihang/Downloads' -o '%(title)s.%(ext)s'",
+      '/opt/homebrew/bin/uvx --isolated --no-config --no-python-downloads',
+      "--default-index 'https://pypi.org/simple'",
+      "--from 'yt-dlp[default]==2026.10.26' yt-dlp",
+      '--ignore-config --no-playlist --no-overwrites',
+      '--ffmpeg-location /opt/homebrew/bin/ffmpeg',
+      '--check-formats',
+      '-f "' + format + '"',
+      '--merge-output-format mp4',
+      "-P '/Users/lizhihang/Downloads'",
+      "-o '%(title)s.%(ext)s'",
       quotedLink,
-    ].join(' ');
+    ].join(' \\\n  ');
 
     runProcessor(() => command, '已生成下载视频命令');
   });
