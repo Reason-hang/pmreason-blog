@@ -382,6 +382,7 @@
     <button class="tool-btn action" id="btnToMarkdownTable">转MD语法表格</button>
     <button class="tool-btn action" id="btnAddMarkTags">批量&lt;mark&gt;标签</button>
     <button class="tool-btn action" id="btnCopyFourStep">执行四步</button>
+    <button class="tool-btn action" id="btnDownloadVideoCommand">下载视频命令</button>
   </div>
 
   <div class="columns">
@@ -522,6 +523,7 @@ L0 与 L1 不使用四个标题。
   const btnRemoveSpeakerTimestamps = document.getElementById('btnRemoveSpeakerTimestamps');
   const btnAddMarkTags = document.getElementById('btnAddMarkTags');
   const btnCopyFourStep = document.getElementById('btnCopyFourStep');
+  const btnDownloadVideoCommand = document.getElementById('btnDownloadVideoCommand');
   const fourStepText = document.getElementById('fourStepText').textContent;
   const toast = document.getElementById('toast');
   const toastText = document.getElementById('toastText');
@@ -1018,6 +1020,37 @@ L0 与 L1 不使用四个标题。
     }catch{
       showToast('复制失败，请检查浏览器剪贴板权限后重试');
     }
+  });
+
+  btnDownloadVideoCommand.addEventListener('click', () => {
+    const link = inputArea.value.trim();
+    let videoUrl;
+    try{
+      videoUrl = new URL(link);
+    }catch{
+      showToast('请在左侧输入一条 B 站或 YouTube 视频链接');
+      return;
+    }
+
+    const supportedHost = /^(?:(?:www\.|m\.)?(?:bilibili\.com|youtube\.com)|b23\.tv|youtu\.be|music\.youtube\.com)$/i;
+    if(!/^https?:\/\/[^\s\\\u0000-\u001f\u007f]+$/i.test(link) || videoUrl.username ||
+      videoUrl.password || !supportedHost.test(videoUrl.hostname)){
+      showToast('请在左侧输入一条 B 站或 YouTube 视频链接');
+      return;
+    }
+
+    const quotedLink = "'" + link.replace(/'/g, "'\\''") + "'";
+    const command = [
+      String.raw`/opt/homebrew/bin/uvx --isolated --no-config --no-python-downloads --default-index https\://pypi.org/simple`,
+      "--from 'yt-dlp[default]==2026.10.26' yt-dlp --ignore-config --no-playlist --no-overwrites",
+      "--ffmpeg-location /opt/homebrew/bin/ffmpeg --check-formats -f 'bv[height=720]+ba/b[height=720]'",
+      "--merge-output-format mkv --use-postprocessor 'FFmpegVideoRemuxer:preferedformat=mkv' --recode-video mp4",
+      "--postprocessor-args 'VideoConvertor+ffmpeg_o:-c:v libx265 -preset veryfast -crf 24 -pix_fmt yuv420p -tag:v hvc1 -c:a aac -b:a 160k -movflags +faststart'",
+      "-P '/Users/lizhihang/Downloads' -o '%(title)s.%(ext)s'",
+      quotedLink,
+    ].join(' ');
+
+    runProcessor(() => command, '已生成下载视频命令');
   });
 
   btnPaste.addEventListener('click', async () => {
